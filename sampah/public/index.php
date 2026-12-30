@@ -17,4 +17,8 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+if (isset($_SERVER['REQUEST_URI']) && str_starts_with($_SERVER['REQUEST_URI'], '/sampah')) {
+    $_SERVER['SCRIPT_NAME'] = '/sampah/index.php';
+}
+
 $app->handleRequest(Request::capture());

@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /sampah/
+
+    # Blokir akses langsung ke file sensitif
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|artisan) - [F,L,NC]
+
+    # Arahkan semua request ke folder public
+    RewriteCond %{REQUEST_URI} !^/sampah/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
