@@ -1,4 +1,4 @@
-name: Deploy Laravel ke Hosting via FTP
+name: Deploy Laravel ke Hosting via SFTP
 
 on:
   push:
@@ -7,31 +7,21 @@ on:
 
 jobs:
   deploy:
-    name: Deploy via FTP
+    name: Deploy via SFTP (Port 22)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy ke Virtualmin via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Deploy ke Virtualmin via SFTP
+        uses: appleboy/scp-action@v0.1.7
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          host: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./sampah/
-          server-dir: /public_html/sampah/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.env
-            **/.env.example
-            **/node_modules/**
-            **/vendor/**
-            **/tests/**
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
-            **/README.md
+          port: 22
+          source: "sampah/*"
+          target: "/home/fabian/public_html/sampah/"
+          strip_components: 1
+          rm: false
