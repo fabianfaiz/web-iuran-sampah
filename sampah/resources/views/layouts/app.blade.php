@@ -214,9 +214,6 @@
 
     <footer class="main-footer text-sm">
         <strong>Sistem Iuran Sampah Perdes</strong> &copy; {{ date('Y') }} Desa Balongbesuk, Kab. Jombang.
-        <div class="float-right d-none d-sm-inline-block">
-            <b>Laravel</b> 12
-        </div>
     </footer>
 </div>
 
