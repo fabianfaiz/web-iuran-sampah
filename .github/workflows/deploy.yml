@@ -36,7 +36,7 @@ jobs:
             set net:max-retries 3;
             set net:reconnect-interval-base 5;
             open -u $FTP_USERNAME,$FTP_PASSWORD -p 2121 $FTP_SERVER;
-            mirror -R --verbose \
+            mirror -R --only-newer --verbose \
               --exclude-glob .git* \
               --exclude-glob .env \
               --exclude-glob .env.example \
